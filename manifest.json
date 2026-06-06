@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Prevent Infinite Scroll",
+  "version": "1.0.0",
+  "description": "Stops infinite scrolling on YouTube and Reddit by capping automatic loads and showing a 'Load more' button.",
+  "icons": {
+    "48": "icons/icon48.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.reddit.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "infinite@shanel.ee"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.reddit.com/*"
+      ],
+      "js": ["content-script.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["*://*.youtube.com/*", "*://*.reddit.com/*"]
+    }
+  ]
+}
